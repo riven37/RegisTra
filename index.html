@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RegisTra</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap"
+    />
+    <style>
+      body {
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .logo {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+      }
+      .form-control:focus,
+      .btn:focus-visible {
+        border-color: #212529;
+        box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+  <body class="bg-light text-dark">
+    <main class="container py-4">
+      <h1 class="logo mb-1">Regis<span class="text-secondary">Tra.</span></h1>
+      <p class="text-secondary" id="ringkasan"></p>
+
+      <div class="row g-3 align-items-start">
+        <div class="col-md-5">
+          <form class="card card-body" id="form">
+            <label class="form-label fw-semibold" for="perihal">Perihal</label>
+            <input
+              class="form-control mb-3"
+              id="perihal"
+              required
+              placeholder="Permohonan Izin Kegiatan"
+            />
+            <label class="form-label fw-semibold" for="tujuan">Tujuan</label>
+            <input
+              class="form-control mb-3"
+              id="tujuan"
+              required
+              placeholder="Wakil Rektor III"
+            />
+            <label class="form-label fw-semibold" for="tanggal">Tanggal</label>
+            <input
+              class="form-control mb-3"
+              id="tanggal"
+              type="date"
+              required
+            />
+            <label class="form-label fw-semibold" for="kode"
+              >Kode Himpunan</label
+            >
+            <input
+              class="form-control mb-3"
+              id="kode"
+              required
+              value="HIMAPRODI.SK"
+            />
+            <label class="form-label fw-semibold" for="organisasi"
+              >Identitas Organisasi</label
+            >
+            <input
+              class="form-control mb-3"
+              id="organisasi"
+              required
+              value="BEM.ITBSTIKOM"
+            />
+            <div
+              class="alert alert-secondary text-center fw-bold text-break"
+              id="preview"
+            ></div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-dark" id="simpan">Buat Nomor Surat</button>
+              <button type="reset" class="btn btn-outline-dark">
+                Batal / Reset
+              </button>
+            </div>
+            <p
+              class="text-secondary text-break mt-2 mb-0"
+              id="pesan"
+              role="status"
+            ></p>
+          </form>
+        </div>
+
+        <div class="col-md-7">
+          <section class="card card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h2 class="h5 fw-bold mb-0">Arsip Surat</h2>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-dark"
+                id="ekspor"
+              >
+                Export CSV
+              </button>
+            </div>
+            <div
+              class="list-group list-group-flush text-break"
+              id="daftar"
+            ></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
